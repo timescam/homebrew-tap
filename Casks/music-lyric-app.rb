@@ -1,9 +1,9 @@
 cask "music-lyric-app" do
   arch arm: "arm64", intel: "x64"
 
-  version "8.0"
-  sha256 arm:   "a3f4bf5cf66ed99370fc80d4fde18d0dcc9aece31620cbdbd8eeb373aebced60",
-         intel: "ddcaea224a53181ce4bd237ff7c69627a70994d16398fa8a00876926c9858924"
+  version "8.1"
+  sha256 arm:   "aa8f674e9041ad96d53782adc513c1e47d0425afc455d8c5504d7e5be2694b51",
+         intel: "b0cb5e2271cfef4be2347535fe1b236779dff66ce6c59b4d2ff40a53c9310dd7"
 
   # shortcut: assets are MusicLyricApp-#{version}.0, tags stay v#{version}; change if they match
   url "https://github.com/jitwxs/163MusicLyrics/releases/download/v#{version}/MusicLyricApp-#{version}.0-osx-#{arch}.tar.gz"
