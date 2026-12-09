@@ -1,6 +1,6 @@
 cask "craft-anything" do
-  version "0.6.1"
-  sha256 "bbb777d221a4ffe693323c1b6e625f02e71bfa04d74d32a5d50c4542655ed664"
+  version "0.7.0"
+  sha256 "4a0dcc3b03639fc0d35533f17b4d8277f7bb1559eba5aa99966f7a651c20759a"
 
   url "https://github.com/storytold/craft-anything/releases/download/v#{version}/craft-anything-#{version}-macos-universal.dmg"
   name "Craft Anything"
