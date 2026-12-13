@@ -1,7 +1,7 @@
 class Spotatui < Formula
   desc "Spotify client for the terminal (Rust TUI, native streaming)"
   homepage "https://github.com/LargeModGames/spotatui"
-  version "0.49.0"
+  version "0.50.0"
 
   livecheck do
     url :homepage
@@ -10,12 +10,12 @@ class Spotatui < Formula
 
   on_arm do
     url "https://github.com/LargeModGames/spotatui/releases/download/v#{version}/spotatui-macos-aarch64.tar.gz"
-    sha256 "f23b9e303e33ab0f97f00f48e4c82b588a7cfdb1b34a5cfae21850d6f8355ea8"
+    sha256 "8a90db6005f79617fe34d4ff093516acce704078f116d9722be85b0667fe9bda"
   end
 
   on_intel do
     url "https://github.com/LargeModGames/spotatui/releases/download/v#{version}/spotatui-macos-x86_64.tar.gz"
-    sha256 "7d59f163d6e6615311db3a4b6cbb4194a3e3501cc6f2f6e53cdcc5c7a9be366a"
+    sha256 "c144014ab382613c13ff968cfbbd262c09925b5f191052849cf2d76c6431e260"
   end
 
   def install
