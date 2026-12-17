@@ -1,13 +1,13 @@
 cask "rayburst" do
-  version "4.1.3"
+  version "4.1.4"
 
   on_arm do
-    sha256 "4f82b8479475d955db0a1f145d6194e801f3edf8d45afb3a68f49fc4c09f8c1b"
+    sha256 "0044cc1622040924a94d9ea408d600b303a057bbac7a4a9804e5c37e006d2023"
 
     url "https://github.com/AnInsomniacy/rayburst/releases/download/v#{version}/Rayburst_#{version}_aarch64.dmg"
   end
   on_intel do
-    sha256 "6bb9870545bd692643ab83f9b8a97d454181711664aa9fd058fbb44d40067855"
+    sha256 "45d40ec6cc244b51d61487da0023f281a025702b826301a9d9d1817980352d26"
 
     url "https://github.com/AnInsomniacy/rayburst/releases/download/v#{version}/Rayburst_#{version}_x64.dmg"
   end
