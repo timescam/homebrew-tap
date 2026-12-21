@@ -30,7 +30,8 @@ brew install --cask timescam/tap/{cask}
 | ------- | ----------- |
 | `aircard` | Apple Wallet card skinner for iOS 18+<br />https://github.com/mak5er/AirCard |
 | `atoll` | Dynamic Island utility<br />https://github.com/Ebullioscopic/Atoll |
-| `craft-anything` | Study websites, apps and games, then rebuild them with AI<br />https://github.com/storytold/craft-anything |
+| `craft-anything` | Study websites, apps and games, then rebuild them with AI. Puts `craft-anything-cli` on PATH.<br />https://github.com/storytold/craft-anything |
+| `fx-steam-launcher` | Valve ARM64 SteamOS in a lightweight VM on Apple Silicon<br />https://github.com/fxgl/steamac |
 | `pay-respects` | Command suggestions, command-not-found and thefuck replacement written in Rust<br />https://codeberg.org/iff/pay-respects |
 | `localsend-go` | CLI for localsend implemented in Go<br />https://github.com/meowrain/localsend-go |
 | `plexo` | Download manager that uses multiple connections in parallel<br />https://github.com/anmolkapil/plexo |
@@ -38,6 +39,7 @@ brew install --cask timescam/tap/{cask}
 | `pokeget` | A better rust version of pokeget.<br />https://github.com/talwat/pokeget-rs |
 | `zagi` | A better git for z.<br />https://github.com/mattzcarey/zagi |
 | `gopeed-web` | A modern download manager that supports all platforms. Built with Golang and Flutter.<br />https://github.com/GopeedLab/gopeed |
+| `keykey` | Cantonese-first Traditional Chinese input method for macOS<br />https://github.com/keithligh/KeyKeyMac |
 | `spotatui` | A fully standalone Spotify client for the terminal. Native streaming included, no daemon required.<br />https://github.com/LargeModGames/spotatui |
 | `music-lyric-app` | NetEase Cloud and QQ Music lyrics tool<br />https://github.com/jitwxs/163MusicLyrics |
 
