@@ -1,6 +1,6 @@
 cask "keykey" do
-  version "1.0.24"
-  sha256 "1f7075bc878c2525697da5061455d07a2c494c76b0422609f65c011e38cca974"
+  version "1.0.32"
+  sha256 "b15aea3c9e4021becbd3f131fa8d05d7d727364799d327f0711e8c396f67265b"
 
   url "https://github.com/keithligh/KeyKeyMac/releases/download/v#{version}/KeyKeyMac-#{version}.pkg"
   name "KeyKey"
