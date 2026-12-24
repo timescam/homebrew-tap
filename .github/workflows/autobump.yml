@@ -11,6 +11,10 @@ on:
     - cron: "0 8 * * *" # 16:00 HKT, boring-notch@nightly only
   workflow_dispatch:
 
+concurrency:
+  group: brew-bump
+  cancel-in-progress: false
+
 permissions: {}
 
 defaults:
@@ -41,10 +45,6 @@ jobs:
   autobump:
     needs: packages
     runs-on: macos-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        package: ${{ fromJSON(needs.packages.outputs.list) }}
     permissions:
       contents: write
       pull-requests: write
@@ -57,34 +57,33 @@ jobs:
         id: git_setup
         uses: Homebrew/actions/git-user-config@a657b8b0cd35d0f65cce41fce9b24cf054b49869 # 2026.08.24.1
 
-      - name: Delete leftover bump branches
-        env:
-          GH_TOKEN: ${{ secrets.PAT }}
-          PKG: ${{ matrix.package }}
-        run: |
-          git ls-remote --heads "https://github.com/${GITHUB_REPOSITORY}.git" |
-            awk '{print $2}' | sed 's|^refs/heads/||' |
-            { grep -F -e "bump-${PKG}-" -e "${PKG}-" || true; } |
-            while read -r branch; do
-              git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" --delete "$branch" || true
-            done
-
-      - name: Bump ${{ matrix.package }}
+      - name: Bump packages
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.PAT }}
           GH_TOKEN: ${{ secrets.PAT }}
           HOMEBREW_GIT_COMMITTER_NAME: ${{ steps.git_setup.outputs.name }}
           HOMEBREW_GIT_COMMITTER_EMAIL: ${{ steps.git_setup.outputs.email }}
           TAP_NAME: ${{ steps.set-up-homebrew.outputs.tap-name }}
-          PKG: ${{ matrix.package }}
+          LIST: ${{ needs.packages.outputs.list }}
         run: |
           tap_root=$(brew --repo "$TAP_NAME")
-          formula="$tap_root/Formula/${PKG}.rb"
-          if [[ -f "$formula" ]] && grep -q "on_arm do" "$formula"; then
-            bash "$tap_root/.github/scripts/bump-arch-formula.sh" "$PKG"
-          else
-            brew bump --no-fork --open-pr "$TAP_NAME/$PKG"
-          fi
+          failed=0
+          while IFS= read -r PKG; do
+            git ls-remote --heads "https://github.com/${GITHUB_REPOSITORY}.git" |
+              awk '{print $2}' | sed 's|^refs/heads/||' |
+              { grep -F -e "bump-${PKG}-" -e "${PKG}-" || true; } |
+              while read -r branch; do
+                git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" --delete "$branch" || true
+              done
+
+            formula="$tap_root/Formula/${PKG}.rb"
+            if [[ -f "$formula" ]] && grep -q "on_arm do" "$formula"; then
+              bash "$tap_root/.github/scripts/bump-arch-formula.sh" "$PKG" || failed=1
+            else
+              brew bump --no-fork --open-pr "$TAP_NAME/$PKG" || failed=1
+            fi
+          done < <(jq -r '.[]' <<< "$LIST")
+          exit "$failed"
 
   merge:
     needs: autobump
