@@ -41,6 +41,7 @@ brew install --cask timescam/tap/{cask}
 | `gopeed-web` | A modern download manager that supports all platforms. Built with Golang and Flutter.<br />https://github.com/GopeedLab/gopeed |
 | `keykey` | Cantonese-first Traditional Chinese input method for macOS<br />https://github.com/keithligh/KeyKeyMac |
 | `spotatui` | A fully standalone Spotify client for the terminal. Native streaming included, no daemon required.<br />https://github.com/LargeModGames/spotatui |
+| `supercmd@1` | Open-source SuperCmd 1.x launcher (official tap tracks non-free 2.x)<br />https://github.com/SuperCmdLabs/SuperCmd |
 | `music-lyric-app` | NetEase Cloud and QQ Music lyrics tool<br />https://github.com/jitwxs/163MusicLyrics |
 
 ### Not tracked by daily GitHub Actions
