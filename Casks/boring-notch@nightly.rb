@@ -1,5 +1,5 @@
 cask "boring-notch@nightly" do
-  version "2026.12.31.03.18.09.a02d9ef"
+  version "2027.01.01.03.18.24.358f422"
   sha256 :no_check
 
   # Upstream overwrites the nightly asset in place, so any pinned checksum goes
