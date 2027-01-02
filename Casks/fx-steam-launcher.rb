@@ -1,6 +1,6 @@
 cask "fx-steam-launcher" do
-  version "1.14.1"
-  sha256 "32bd59e0ff0a9852c749b8cc122d233ab360076d6367c7afa41ebe8d4017728e"
+  version "1.15.2"
+  sha256 "9671ca77abd2d430bfea05d849f8ad3514b43712977d2c9f09790421daf5981e"
 
   url "https://github.com/fxgl/steamac/releases/download/v#{version}/FX-Steam-Launcher-#{version}.dmg"
   name "FX Steam Launcher"
