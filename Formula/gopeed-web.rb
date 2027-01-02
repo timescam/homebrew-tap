@@ -1,7 +1,7 @@
 class GopeedWeb < Formula
   desc "A modern download manager that supports all platforms. Built with Golang and Flutter."
   homepage "https://github.com/GopeedLab/gopeed"
-  version "2.0.0"
+  version "2.1.0"
 
   livecheck do
     url :homepage
@@ -10,12 +10,12 @@ class GopeedWeb < Formula
 
   on_arm do
     url "https://github.com/GopeedLab/gopeed/releases/download/v#{version}/gopeed-web-v#{version}-macos-arm64.zip"
-    sha256 "9cd6c74a62ab3c250b1f89807cc612ecfe8f1ad655084107e8db38af8aa66b6b"
+    sha256 "7b3b0dc820d0300b1005bf7208e22532253f5c42cbdecc7c7643711e9f72e983"
   end
 
   on_intel do
     url "https://github.com/GopeedLab/gopeed/releases/download/v#{version}/gopeed-web-v#{version}-macos-amd64.zip"
-    sha256 "3b75dd384d425bc4e9c20669b4ec9c52e4cb1f1665162d46abd1715444608ece"
+    sha256 "3a27abdb227700ceb6360a8ce877d323f1c9ec617e1fff0d1cac11af3f8fcd17"
   end
 
   def install
